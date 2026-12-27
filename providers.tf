@@ -1,11 +1,11 @@
 terraform {
   required_providers {
     azurerm = {
-      source = "hashicorp/azurerm"
+      source  = "hashicorp/azurerm"
       version = "4.61.0"
     }
     helm = {
-      source = "hashicorp/helm"
+      source  = "hashicorp/helm"
       version = "2.17.0"
     }
     kubernetes = {
@@ -24,8 +24,6 @@ terraform {
 provider "azurerm" {
   features {}
   resource_provider_registrations = "none"
-  subscription_id = "63d40c32-0f68-4ed9-901a-29d6f6699346"
-  tenant_id       = "11f35cb2-e2cd-4ea4-af26-078def46b820"
 }
 
 data "azurerm_kubernetes_cluster" "cluster" {
