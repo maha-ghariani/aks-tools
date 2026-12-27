@@ -15,11 +15,21 @@ spec:
       labels:
         app: app
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: app
-        image: mahaghariani/frontend:v1
+        image: mahaghariani/frontend@sha256:cb30973f5025dcd20dcb4f7088278b4d7bd7d079939f0abd4ccff73672a29125
         ports:
         - containerPort: 80
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+            add:
+            - NET_BIND_SERVICE
         resources:
           requests:
             cpu: "100m"
