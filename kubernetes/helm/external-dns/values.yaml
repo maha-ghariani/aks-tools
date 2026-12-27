@@ -1,0 +1,31 @@
+provider:
+  name: azure
+
+policy: upsert-only
+registry: txt
+txtOwnerId: aks-envoy
+sources:
+  - gateway-httproute
+
+domainFilters:
+  - aks.karimarous.com
+interval: 1m
+
+serviceAccount:
+  labels:
+    azure.workload.identity/use: "true"
+  annotations:
+    azure.workload.identity/client-id: "REPLACE_UAMI_CLIENT_ID"
+
+podLabels:
+  azure.workload.identity/use: "true"
+
+extraVolumes:
+  - name: azure-config-file
+    secret:
+      secretName: external-dns-azure
+
+extraVolumeMounts:
+  - name: azure-config-file
+    mountPath: /etc/kubernetes
+    readOnly: true

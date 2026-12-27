@@ -30,6 +30,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Update external-dns config with secrets
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          TF_BACKEND_RG: ${{ secrets.TF_BACKEND_RG }}
+        run: |
+          yq eval '.serviceAccount.annotations."azure.workload.identity/client-id" = "${{ secrets.AZURE_CLIENT_ID }}"' \
+              -i kubernetes/helm/external-dns/values.yaml
+          yq -i '
+            .stringData."azure.json" = ({
+              "tenantId": strenv(AZURE_TENANT_ID),
+              "subscriptionId": strenv(AZURE_SUBSCRIPTION_ID),
+              "resourceGroup": strenv(TF_BACKEND_RG),
+              "useWorkloadIdentityExtension": true
+            } | to_json)
+          ' kubernetes/helm/external-dns/manifests/secret.yaml
+
       - name: Azure Login (OIDC)
         uses: azure/login@v2
         with:
@@ -48,7 +65,8 @@ jobs:
       - name: Terraform workspace select
         working-directory: ./
         run: terraform workspace select ${{ github.event.inputs.workspace }} || terraform workspace new ${{ github.event.inputs.workspace }}
-      - name: Terraform Plan
+      
+      - name: Terraform Plan 
         working-directory: ./
         run: terraform plan -var="rg_name=${{ github.event.inputs.rg_name }}" -var="cluster_name=${{ github.event.inputs.cluster_name }}"
         env:
