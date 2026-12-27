@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: app-deployment
-  namespace: default
+  namespace: pds
   labels:
     app: app
 spec:
@@ -17,14 +17,14 @@ spec:
     spec:
       securityContext:
         runAsNonRoot: true
-        runAsUser: 101
-        runAsGroup: 101
-        fsGroup: 101
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
         seccompProfile:
           type: RuntimeDefault
       containers:
       - name: app
-        image: mahaghariani/frontend@sha256:f2a3e11438c5f3fa58fa85181aa9ae8e30d08aff25be0e074315eeb762d557d9
+        image: mahagharianiacrdev.azurecr.io/frontend@sha256:f2a3e11438c5f3fa58fa85181aa9ae8e30d08aff25be0e074315eeb762d557d9
         ports:
         - containerPort: 8080
         securityContext:
