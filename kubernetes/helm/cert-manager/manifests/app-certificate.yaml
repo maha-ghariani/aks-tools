@@ -6,7 +6,7 @@ metadata:
 spec:
   secretName: app-tls
   dnsNames:
-  - aks.mahaghariani.com
+  - aks.modhaffer.com
   issuerRef:
     kind: ClusterIssuer
     name: letsencrypt-prod
